@@ -88,6 +88,9 @@ function citeNum(id, key) {
   }
   return CITES.num.get(k);
 }
+/** The reference-list item of citation number n: the paper may be cited under several entries' keys, but it is
+ *  listed once, under the first of them (refItem gives that item the id `ref-<entry>/<key>`). */
+const citeTarget = (n) => { const { id, r } = CITES.list[n - 1]; return `${id}/${r.key}`; };
 const splitRef = (k) => { const i = String(k).indexOf(","); return i < 0 ? [String(k).trim(), ""] : [k.slice(0, i).trim(), k.slice(i + 1).trim()]; };
 /** One bracket for several sources: parts = [[entry id, key, locator html]]. */
 function citeBracket(parts) {
@@ -98,7 +101,7 @@ function citeBracket(parts) {
     const label = `${n ?? "?"}${loc ? `, ${loc}` : ""}`;
     return n == null
       ? `<span class="cite-missing" title="${esc(`${id}: no reference ${key}`)}">${esc(key)}${loc ? `, ${loc}` : ""}</span>`
-      : `<a class="cite" href="#" data-ref="${esc(`${id}/${key}`)}">${label}</a>`;
+      : `<a class="cite" href="#" data-ref="${esc(citeTarget(n))}">${label}</a>`;
   });
   return bits.length ? `<span class="cite-group">[${bits.join("; ")}]</span>` : "";
 }
@@ -2620,9 +2623,10 @@ function drawLandscape(points, spans) {
     if (!groups.has(k)) groups.set(k, { c: p.c, gap: p.gap, items: [] });
     groups.get(k).items.push(p);
   }
-  const order = { continuous: 0, candidate: 1, member: 2, theory: 3 };
+  const rank = { continuous: 0, candidate: 1, member: 2, theory: 3 }; // a shared mark takes its most established kind
+  const order = { continuous: 0, member: 1, theory: 2, candidate: 3 }; // drawing order: rings last, so filled marks show through
   const marks = [...groups.values()].map((g) => {
-    g.kind = g.items.map((p) => p.kind).sort((a, b) => order[b] - order[a])[0];
+    g.kind = g.items.map((p) => p.kind).sort((a, b) => rank[b] - rank[a])[0];
     g.on = !LANDSCAPE.family || g.items.some((p) => p.fam?.id === LANDSCAPE.family || p.link === LANDSCAPE.family);
     g.x = X(g.c);
     g.y = Y(g.gap);
@@ -2634,14 +2638,24 @@ function drawLandscape(points, spans) {
     g.el = svgEl("circle", { cx: g.x, cy: g.y, r: g.on && LANDSCAPE.family ? 5 : 4, class: `dot ${g.kind}${g.on ? "" : " dim"}` }, layer);
   }
 
-  // Hover: nearest mark within 24px (in screen pixels); click opens or pins.
+  // Hover: nearest mark within 24px (in screen pixels), listed with every mark that overlaps it; click opens or pins.
   let active = null, pinned = false;
+  const overlapping = (g) => marks.filter((h) => (h.x - g.x) ** 2 + (h.y - g.y) ** 2 <= 8 ** 2);
   const show = (g, clientX, clientY) => {
     if (active && active !== g) active.el.classList.remove("hover");
     active = g;
     g.el.classList.add("hover");
-    const items = g.items.map((p) => `<li><a href="#/theory/${encodeURIComponent(p.link)}">${pointLabel(p)}</a></li>`).join("");
-    tip.innerHTML = `<div class="tip-value">${tex(`c = ${g.items[0].cs}`)} &nbsp; ${tex(`\\Delta_{\\rm gap} = ${g.items[0].gs}`)}</div><ul>${items}</ul>`;
+    const near = overlapping(g);
+    if (near.length === 1) {
+      const items = g.items.map((p) => `<li><a href="#/theory/${encodeURIComponent(p.link)}">${pointLabel(p)}</a></li>`).join("");
+      tip.innerHTML = `<div class="tip-value">${tex(`c = ${g.items[0].cs}`)} &nbsp; ${tex(`\\Delta_{\\rm gap} = ${g.items[0].gs}`)}</div><ul>${items}</ul>`;
+    } else {
+      // Overlapping marks: every theory there, each with its own coordinates.
+      const all = near.flatMap((h) => h.items);
+      const items = all.map((p) => `<li><a href="#/theory/${encodeURIComponent(p.link)}">${pointLabel(p)}</a>
+        <span class="muted">${tex(`c = ${p.cs}`)}, ${tex(`\\Delta_{\\rm gap} = ${p.gs}`)}</span></li>`).join("");
+      tip.innerHTML = `<div class="tip-value">${all.length} theories at overlapping points</div><ul>${items}</ul>`;
+    }
     tip.hidden = false;
     const box = app.querySelector(".viz-root").getBoundingClientRect();
     const left = Math.min(clientX - box.left + 14, box.width - tip.offsetWidth - 4);
@@ -2676,7 +2690,7 @@ function drawLandscape(points, spans) {
   svg.addEventListener("click", (e) => {
     const g = nearest(e);
     if (!g) { pinned = false; hide(); return; }
-    const links = new Set(g.items.map((p) => p.link));
+    const links = new Set(overlapping(g).flatMap((h) => h.items.map((p) => p.link)));
     if (links.size === 1) { location.hash = `#/theory/${encodeURIComponent([...links][0])}`; return; }
     pinned = false;
     show(g, e.clientX, e.clientY);
@@ -3005,6 +3019,7 @@ app.addEventListener("click", (e) => {
       filters.q = "";
       filters.d.clear();
       filters.tags = new Set([tag]);
+      filters.spectrum = false;
       location.hash = "#/catalogue";
     }
   }

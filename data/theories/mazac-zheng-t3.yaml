@@ -1,20 +1,20 @@
 id: mazac-zheng-t3
 name: 'Candidate CFT $T_3$ ($c \approx 1.1621$)'
-short_name: '$T_3$'
+short_name: 'Candidate $T_3$'
 aliases: ['T3', '$T_3$', 'pure Virasoro CFT candidate', 'irrational CFT candidate']
 d: 2
 summary: 'Candidate compact unitary 2d CFT at $c \approx 1.1621$, $\Delta_{\rm gap} \approx 0.0781$, found by the boundary Virasoro bootstrap; no conserved currents beyond the stress tensor are seen. Proposed non-invertible $SO(3)_7$ symmetry lines.'
 tags: [CFT, interacting, unitary, candidate]
 
 description: |
-  A candidate compact unitary CFT found by the boundary Virasoro bootstrap [@mazac2026]: crossing equations for four-point functions of operators on a conformal boundary, truncated and solved numerically, fix $c$ and the boundary data; disk and annulus sewing then give the bulk spectrum and three-point functions, which pass tests of modular invariance and sphere crossing [@mazac2026, App. B]. The evidence is numerical, and the existence of the theory is not established. No Virasoro primary conserved currents appear in its resolved spectrum; some of the searches excluded them by construction [@mazac2026, p. S1].
+  A candidate compact unitary CFT found by the boundary Virasoro bootstrap [@mazac2026]: crossing equations for four-point functions of operators on a conformal boundary, truncated and solved numerically, fix $c$ and the boundary data; disk and annulus sewing then give the bulk spectrum and three-point functions, which pass tests of modular invariance and sphere crossing [@mazac2026, App. B]. The evidence is numerical, and the existence of the theory is not established. No Virasoro primary conserved currents are seen in any of the seventeen candidates [@mazac2026, p. 3]; some of the searches excluded them by construction [@mazac2026, p. S1].
 
-  The data point to non-invertible topological lines forming $SO(3)_7$, the integer-spin part of $SU(2)_7$: assigning the thirteen relevant scalars to its four sectors explains why 129 of their 455 three-point functions vanish, and two pairs of boundary $g$-functions have the ratio $2\cos(\pi/9)$, the quantum dimension of the generating line [@mazac2026, pp. 3–4]. The lines would make $T_3$ self-dual under three different generalized gaugings [@mazac2026, p. 4, Eq. (4)].
+  The data point to non-invertible topological lines forming $SO(3)_7$, the integer-spin part of $SU(2)_7$: assigning the thirteen relevant scalars to its four sectors accounts for exactly the 129 of their 455 three-point functions that appear to vanish (all below $6.9\times10^{-5}$ before these selection rules were imposed, the other 326 above $7.7\times10^{-4}$), and two pairs of boundary $g$-functions have ratios 1.879386 and 1.879384, close to $2\cos(\pi/9) = 1.879385\ldots$, the quantum dimension of the generating line [@mazac2026, pp. 3–4]. The lines would make $T_3$ self-dual under three different generalized gaugings [@mazac2026, p. 4, Eq. (4)].
 
-  Assuming these lines and at most one singlet scalar below $\Delta = 2$, the iterative modular bootstrap bounds $c$ and $\Delta_{\rm gap}$ to 14 and 15 decimal places and forces exactly one such singlet, at $\Delta \simeq 1.16562$ [@zheng2026, Tables 1–2, Sec. 3]. Tensor network renormalization of a lattice model whose spins take six values reproduces the relevant scalars to r.m.s. $4.1\times10^{-3}$ [@mazac2026, Table II].
+  Assuming these lines, $1 < c \le 1.163$ and at most one singlet scalar below $\Delta = 2$, the iterative modular bootstrap bounds $c$ and $\Delta_{\rm gap}$ to within $2.3\times10^{-13}$ and $4.2\times10^{-14}$ and forces exactly one such singlet, at $\Delta \simeq 1.16562$ [@zheng2026, Tables 1–2, Sec. 3]. Tensor network renormalization of a lattice model whose spins take six values reproduces the relevant scalars to r.m.s. $4.1\times10^{-3}$ [@mazac2026, Table II].
 
 symmetry:
-  spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.1621$ — 2d conformal symmetry, with parity (assumed in the bootstrap [@mazac2026, App. A; @zheng2026, Sec. 3])'
+  spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.1621$ — 2d conformal symmetry, with parity (assumed in the bootstrap [@zheng2026, Sec. 3])'
   supercharges: 0
   global: 'Non-invertible topological lines $L$, $M$, $N$ with the fusion rules of $SO(3)_7$, the integer-spin part of $SU(2)_7$ (spins 3, 1, 2), $L^2 = 1 + M$, $M^2 = 1 + M + N$, $N^2 = 1 + L + M + N$; no invertible symmetry (proposed from selection rules in the data [@mazac2026, pp. 3–4, Eq. (4)])'
   parity: true
@@ -46,7 +46,7 @@ quantities:
   value: '0.078077'
   method: 'CB-trunc, boundary bootstrap'
   refs: ['mazac2026, Table II']
-  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. The fitted primaries below $\Delta = 2$ are complete under the assumptions of [@mazac2026, p. S1].'
+  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming the fitted primaries below $\Delta = 2.72$ exist near their fitted dimensions [@mazac2026, p. S1].'
 
 operators:
 - name: '\phi_1'
@@ -113,7 +113,7 @@ operators:
   refs: ['mazac2026, Table II']
   note: 'In the $M$ sector of the proposed $SO(3)_7$ lines [@mazac2026, Table II].'
 - name: '\phi_9'
-  Delta: '1.1656201'
+  Delta: '1.165620'
   spin: 0
   parity: unknown
   method: 'CB-trunc, boundary bootstrap'
@@ -160,7 +160,7 @@ operators:
   parity: pair
   method: 'CB-trunc, boundary bootstrap'
   refs: ['mazac2026, Table II']
-  note: 'Lightest spin-2 primary and its parity image (above the stress tensor''s descendants).'
+  note: 'Lightest spin-2 primary and its parity image. The stress tensor, a descendant of the vacuum, lies below it.'
 
 references:
 - key: mazac2026

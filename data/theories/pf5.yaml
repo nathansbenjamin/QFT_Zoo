@@ -1,7 +1,7 @@
 id: pf5
 name: '$\mathrm{PF}_5$ ($\mathbb{Z}_5$ parafermions)'
 d: 2
-summary: 'The $\mathbb{Z}_5$ parafermion CFT $SU(2)_5/U(1)$ with the diagonal invariant; the lowest central charge above $c = 1$ among the theories listed here.'
+summary: 'The $\mathbb{Z}_5$ parafermion CFT $SU(2)_5/U(1)$ with the diagonal invariant; the lowest central charge above $c = 1$ among the rational theories listed here.'
 tags: [CFT, interacting, unitary, rational, coset]
 
 symmetry:

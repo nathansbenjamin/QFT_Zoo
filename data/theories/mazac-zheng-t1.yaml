@@ -1,19 +1,19 @@
 id: mazac-zheng-t1
 name: 'Candidate CFT $T_1$ ($c \approx 1.1175$)'
-short_name: '$T_1$'
+short_name: 'Candidate $T_1$'
 aliases: ['T1', '$T_1$', 'pure Virasoro CFT candidate', 'irrational CFT candidate']
 d: 2
 summary: 'Candidate compact unitary 2d CFT at $c \approx 1.1175$, $\Delta_{\rm gap} \approx 0.0895$, found by the boundary Virasoro bootstrap; no conserved currents beyond the stress tensor are seen. Apparently its own $\mathbb{Z}_2$ orbifold; its $c$ is below $8/7$, the smallest known rational value above 1.'
 tags: [CFT, interacting, unitary, candidate]
 
 description: |
-  A candidate compact unitary CFT found by the boundary Virasoro bootstrap [@mazac2026]: crossing equations for four-point functions of operators on a conformal boundary, truncated and solved numerically, fix $c$ and the boundary data; disk and annulus sewing then give the bulk spectrum and three-point functions, which pass tests of modular invariance and sphere crossing [@mazac2026, App. B]. The evidence is numerical, and the existence of the theory is not established. No Virasoro primary conserved currents appear in its resolved spectrum; some of the searches excluded them by construction [@mazac2026, p. S1].
+  A candidate compact unitary CFT found by the boundary Virasoro bootstrap [@mazac2026]: crossing equations for four-point functions of operators on a conformal boundary, truncated and solved numerically, fix $c$ and the boundary data; disk and annulus sewing then give the bulk spectrum and three-point functions, which pass tests of modular invariance and sphere crossing [@mazac2026, App. B]. The evidence is numerical, and the existence of the theory is not established. No Virasoro primary conserved currents are seen in any of the seventeen candidates [@mazac2026, p. 3]; some of the searches excluded them by construction [@mazac2026, p. S1].
 
-  At $c \approx 1.1175253$ it is the most reproducible solution of the search: all 32 independent batches found it [@mazac2026, Fig. 2, App. B]. Its central charge is below $8/7$, the smallest known value above 1 for a rational theory [@mazac2026, p. 2].
+  At $c \approx 1.1175253$ it is the most reproducible solution of the search: its central charge appears as a peak in all 32 independent batches of the boundary search [@mazac2026, Fig. 2, App. B]. Its central charge is below $8/7$, the smallest known value above 1 for a rational theory [@mazac2026, p. 2].
 
   The data point to a $\mathbb{Z}_2$ symmetry $\eta$ and a duality line $N$ with Ising fusion rules: of the eleven relevant scalars six are even and five odd, and the scalars of the $\eta$-twisted sector that survive gauging match the five odd ones to $10^{-8}$, so $T_1$ appears to be its own $\mathbb{Z}_2$ orbifold [@mazac2026, p. 3, Eq. (2)]. Mazáč and Zheng propose RG flows to $T_1$ from the five-state parafermions and from their charge-conjugation orbifold, both at $c = 8/7$ [@mazac2026, p. 3, Fig. 3].
 
-  Assuming this self-duality, the iterative modular bootstrap bounds $c$ and $\Delta_{\rm gap}$ to 31 and 30 decimal places and locates every local primary with $\Delta < 14.071$, among which the lowest twist, at spin 20, lies above $(c-1)/12$ [@zheng2026, Tables 1–2, Fig. 1, Sec. 3]. Tensor network renormalization of a lattice model whose spins take five values reproduces the eleven relevant scalars to r.m.s. $8.3\times10^{-4}$ and gives $c = 1.1175 \pm 0.0008$ [@mazac2026, Table II, App. A].
+  Assuming this self-duality, the iterative modular bootstrap bounds $c$ and $\Delta_{\rm gap}$ to 31 and 30 decimal places and accounts for every local primary with $\Delta < 14.071$; the lowest twist in the range it displays, at spin 20, lies in $[0.01230, 0.01285]$, above $(c-1)/12$ [@zheng2026, Tables 1–2, Fig. 1, Sec. 3]. Tensor network renormalization of a lattice model whose spins take five values reproduces the eleven relevant scalars to r.m.s. $8.3\times10^{-4}$ and gives $c = 1.1175 \pm 0.0008$ [@mazac2026, Table II, App. A].
 
 symmetry:
   spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.1175$ — 2d conformal symmetry, with parity (assumed in the bootstrap [@mazac2026, App. A; @zheng2026, Sec. 3])'
@@ -30,7 +30,7 @@ quantities:
   value: '1.1175252621683089767125983176249243(41)'
   method: 'CB, modular, rigorous under assumptions'
   refs: ['zheng2026, Table 1']
-  note: 'Conditional bounds from the iterative modular bootstrap, assuming a compact unitary bosonic CFT with a unique vacuum, $c_L = c_R$, parity, a non-anomalous $\mathbb{Z}_2$ whose gauging gives back the same torus spectrum, $1 < c \le 1.12$ and $\Delta_{\rm gap} \ge 0.05$ [@zheng2026, Table 2]. Parentheses give the maximum deviation, rounded outward.'
+  note: 'Conditional bounds from the iterative modular bootstrap, assuming a compact unitary bosonic CFT with a unique vacuum, $c_L = c_R$, parity, a non-anomalous $\mathbb{Z}_2$ whose gauging gives back the same torus spectrum, $1 < c \le 1.12$ and $\Delta_{\rm gap} \ge 0.05$; for $1 < c \le 1.01$ the last eight cases are excluded with the mixed four-point crossing equation rather than modular invariance alone [@zheng2026, Table 2]. Parentheses give the maximum deviation, rounded outward.'
 - symbol: c
   description: 'Central charge ($c_L = c_R$)'
   value: '1.11752526217'
@@ -43,13 +43,13 @@ quantities:
   value: '0.08947065101869387857268310191396(12)'
   method: 'CB, modular, rigorous under assumptions'
   refs: ['zheng2026, Table 1']
-  note: 'Conditional bounds on the lightest scalar from the iterative modular bootstrap, assuming a compact unitary bosonic CFT with a unique vacuum, $c_L = c_R$, parity, a non-anomalous $\mathbb{Z}_2$ whose gauging gives back the same torus spectrum, $1 < c \le 1.12$ and $\Delta_{\rm gap} \ge 0.05$ [@zheng2026, Table 2]. Parentheses give the maximum deviation, rounded outward.'
+  note: 'Conditional bounds on the lightest scalar from the iterative modular bootstrap, assuming a compact unitary bosonic CFT with a unique vacuum, $c_L = c_R$, parity, a non-anomalous $\mathbb{Z}_2$ whose gauging gives back the same torus spectrum, $1 < c \le 1.12$ and $\Delta_{\rm gap} \ge 0.05$; for $1 < c \le 1.01$ the last eight cases are excluded with the mixed four-point crossing equation rather than modular invariance alone [@zheng2026, Table 2]. Parentheses give the maximum deviation, rounded outward.'
 - symbol: '\Delta_{\rm gap}'
   description: 'Spectral gap: scaling dimension of the lightest non-vacuum Virasoro primary'
   value: '0.089470651'
   method: 'CB-trunc, boundary bootstrap'
   refs: ['mazac2026, Table II']
-  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. The fitted primaries below $\Delta = 2$ are complete under the assumptions of [@mazac2026, p. S1].'
+  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming the fitted primaries below $\Delta = 2.72$ exist near their fitted dimensions [@mazac2026, p. S1].'
 
 operators:
 - name: '\phi_1'
@@ -153,7 +153,7 @@ operators:
   global: {Z2: unknown}
   method: 'CB-trunc, boundary bootstrap'
   refs: ['mazac2026, Table II']
-  note: 'Lightest spin-2 primary and its parity image (above the stress tensor''s descendants).'
+  note: 'Lightest spin-2 primary and its parity image. The stress tensor, a descendant of the vacuum, lies below it.'
 
 three_point_functions:
   - operators: ['\phi_1', '\phi_1', '\phi_2']
