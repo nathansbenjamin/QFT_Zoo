@@ -1,0 +1,61 @@
+id: mazac-zheng-t6
+name: 'Candidate CFT $T_6$ ($c \approx 1.1746$)'
+short_name: '$T_6$'
+aliases: ['T6', '$T_6$', 'pure Virasoro CFT candidate', 'irrational CFT candidate']
+d: 2
+summary: 'Candidate compact unitary 2d CFT at $c \approx 1.1746$, $\Delta_{\rm gap} \approx 0.0584$, found by the boundary Virasoro bootstrap; no conserved currents beyond the stress tensor are seen. No internal symmetry seen.'
+tags: [CFT, interacting, unitary, candidate]
+
+description: |
+  A candidate compact unitary CFT found by the boundary Virasoro bootstrap [@mazac2026]: crossing equations for four-point functions of operators on a conformal boundary, truncated and solved numerically, fix $c$ and the boundary data; disk and annulus sewing then give the bulk spectrum and three-point functions, which pass tests of modular invariance and sphere crossing [@mazac2026, App. B]. The evidence is numerical, and the existence of the theory is not established. No Virasoro primary conserved currents appear in its resolved spectrum; some of the searches excluded them by construction [@mazac2026, p. S1].
+
+  No internal symmetry is seen [@mazac2026, Table I]. Two different boundary conditions give values of $c$ that differ by $4\times10^{-10}$ and agree on 129 bulk levels through $\Delta = 5.75$ [@mazac2026, App. B]. Of the fifteen scalars fitted below $\Delta = 2$, one lies at $\Delta \approx 1.9999993$ and may cross the cutoff [@mazac2026, Table S1, p. S1]. A lattice model whose spins take seven values reproduces the light spectrum to about $10^{-2}$ with tensor network renormalization [@mazac2026, Table S2].
+
+symmetry:
+  spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.1746$ — 2d conformal symmetry, with parity (assumed in the bootstrap [@mazac2026, App. A])'
+  supercharges: 0
+  global: 'None seen [@mazac2026, Table I]'
+  parity: true
+  global_group: []
+
+quantities:
+- key: c
+  symbol: c
+  description: 'Central charge ($c_L = c_R$)'
+  value: '1.17460103'
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table I']
+  note: 'Fit of truncated crossing equations on a conformal boundary; no error is stated.'
+- key: gap
+  symbol: '\Delta_{\rm gap}'
+  description: 'Spectral gap: scaling dimension of the lightest non-vacuum Virasoro primary'
+  value: '0.058419'
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table I']
+  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. The fitted primaries below $\Delta = 2$ are complete under the assumptions of [@mazac2026, p. S1].'
+
+operators:
+- name: '\phi_1'
+  Delta: '0.058419'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table I']
+  note: 'Lightest non-vacuum primary.'
+- name: '\phi_2'
+  Delta: '0.098604'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table I']
+  note: 'Second-lightest scalar.'
+
+references:
+- key: mazac2026
+  title: 1d bootstrap is all you need
+  authors: Mazáč, Zheng
+  year: 2026
+  arxiv: '2612.41365'
+  note: 'Version 2, with the seventeen candidates $T_1$–$T_{17}$ and the Supplemental Material (pages S1–S3). Version 1, titled "New irrational 2d CFTs from boundary bootstrap", had five candidates.'
+
+contributors: [Canonical111]

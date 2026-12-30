@@ -334,6 +334,7 @@ ol.refs li.flash { animation: flash 1.6s ease-out; }
 .chart-wrap .dot.theory { fill: var(--series-1); }
 .chart-wrap .dot.member { fill: var(--series-2); }
 .chart-wrap .dot.continuous { fill: var(--series-3); }
+.chart-wrap .dot.candidate { fill: var(--surface); stroke: var(--series-1); stroke-width: 2; }
 .chart-wrap .dot.dim, .chart-wrap .span.dim { opacity: 0.18; }
 .chart-wrap .dot.hover { r: 6.5; }
 .chart-wrap .span { fill: var(--series-3); }

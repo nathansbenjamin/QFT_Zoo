@@ -76,10 +76,11 @@
           "orbifold",
           "coset",
           "family",
-          "RG flow"
+          "RG flow",
+          "candidate"
         ]
       },
-      "description": "Controlled vocabulary used for filtering. To propose a new tag, add it to this list in the same pull request. 'RG flow' marks an entry that describes a famous RG flow (the deformed theory, often a family), linked from relations through `flow.page`."
+      "description": "Controlled vocabulary used for filtering. To propose a new tag, add it to this list in the same pull request. 'RG flow' marks an entry that describes a famous RG flow (the deformed theory, often a family), linked from relations through `flow.page`. 'candidate' marks a proposed theory whose existence rests on numerical or other evidence rather than a construction; its summary says what the evidence is, and the landscape plot draws it as an open circle."
     },
     "description": {
       "type": "string",

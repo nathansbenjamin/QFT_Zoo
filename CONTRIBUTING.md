@@ -291,6 +291,14 @@ quantities:
 
 Other keys: `a`, `C_T`, `F`. Each key may appear once per entry.
 
+### Candidate theories
+
+A proposed theory whose existence rests on numerical or other evidence rather than a construction (for example a
+solution of truncated bootstrap equations) is tagged `candidate`. Its summary says what the evidence is, its
+description says that its existence is not established, and the landscape plot draws it as an open circle. Its values
+are recorded like any others, with methods and notes that say how far they can be trusted (a fit without an error,
+bounds that hold under stated assumptions).
+
 ### How quantities are shown
 
 A theory page shows its quantities by kind, each kind in its own section:

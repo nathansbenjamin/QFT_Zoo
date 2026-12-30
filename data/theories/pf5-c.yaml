@@ -38,6 +38,24 @@ relations:
 - type: orbifold_of
   target: pf5
   note: 'By charge conjugation $C$.'
+- type: flows_to
+  id: to-t1
+  target: mazac-zheng-t1
+  note: 'Proposed: gauging $C$ along the proposed flow from $\mathrm{PF}_5$ to $T_1$ gives a flow from $\mathrm{PF}_5/C$ to the $\mathbb{Z}_2$ orbifold of $T_1$, which is $T_1$ again if $T_1$ is self-dual under that gauging [@mazac2026, p. 3, Fig. 3].'
+  flow:
+    identification:
+      status: conjectured
+      method: 'follows from the flow from $\mathrm{PF}_5$ by gauging $C$, given the proposed self-duality of $T_1$'
+      refs: ['mazac2026, p. 3, Fig. 3']
+    deformations:
+      - operator: '\epsilon_2'
+        coupling: 'g_\epsilon'
+        note: 'The second thermal operator, even under charge conjugation $C$. It is invariant under $C$, so they survive the orbifold.'
+        refs: ['mazac2026, p. 3']
+      - operator: '\text{real parafermion bilinear}'
+        coupling: 'g_\psi'
+        note: 'Even under $C$. The fixed point found at cubic order involves all seven $C$-even relevant couplings.'
+        refs: ['mazac2026, p. 3']
 
 references:
 - key: gepnerqiu1987
@@ -54,5 +72,11 @@ references:
   journal: Commun. Math. Phys. 123, 485
   doi: '10.1007/BF01238812'
   note: construction ingredients
+- key: mazac2026
+  title: 1d bootstrap is all you need
+  authors: Mazáč, Zheng
+  year: 2026
+  arxiv: '2612.41365'
+  note: 'Version 2. The proposed RG flow to the candidate CFT $T_1$ (p. 3, Fig. 3, p. S3).'
 
-contributors: [nathansbenjamin]
+contributors: [nathansbenjamin, Canonical111]

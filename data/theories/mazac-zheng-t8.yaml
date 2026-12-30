@@ -1,0 +1,71 @@
+id: mazac-zheng-t8
+name: 'Candidate CFT $T_8$ ($c \approx 1.1747$)'
+short_name: '$T_8$'
+aliases: ['T8', '$T_8$', 'pure Virasoro CFT candidate', 'irrational CFT candidate']
+d: 2
+summary: 'Candidate compact unitary 2d CFT at $c \approx 1.1747$, $\Delta_{\rm gap} \approx 0.0775$, found by the boundary Virasoro bootstrap; no conserved currents beyond the stress tensor are seen. Proposed $\mathbb{Z}_2$ orbifold partner of $T_7$.'
+tags: [CFT, interacting, unitary, candidate]
+
+description: |
+  A candidate compact unitary CFT found by the boundary Virasoro bootstrap [@mazac2026]: crossing equations for four-point functions of operators on a conformal boundary, truncated and solved numerically, fix $c$ and the boundary data; disk and annulus sewing then give the bulk spectrum and three-point functions, which pass tests of modular invariance and sphere crossing [@mazac2026, App. B]. The evidence is numerical, and the existence of the theory is not established. No Virasoro primary conserved currents appear in its resolved spectrum; some of the searches excluded them by construction [@mazac2026, p. S1].
+
+  Appears to be the $\mathbb{Z}_2$ orbifold of $T_7$, which has the same central charge, and the other way round [@mazac2026, Table I].
+
+  Two boundary conditions agree on all 18 bulk primaries below $\Delta = 2$, fourteen of them scalars, and two determinations of the lightest boundary-changing weight agree to $3\times10^{-8}$ [@mazac2026, Table S1, p. S1].
+
+symmetry:
+  spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.1747$ — 2d conformal symmetry, with parity (assumed in the bootstrap [@mazac2026, App. A])'
+  supercharges: 0
+  global: '$\mathbb{Z}_2$ (proposed from selection rules in the data [@mazac2026, Table I])'
+  parity: true
+  global_group:
+    - {id: Z2, group: Z2, note: 'proposed'}
+
+quantities:
+- key: c
+  symbol: c
+  description: 'Central charge ($c_L = c_R$)'
+  value: '1.1746940'
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table I']
+  note: 'Fit of truncated crossing equations on a conformal boundary; no error is stated.'
+- key: gap
+  symbol: '\Delta_{\rm gap}'
+  description: 'Spectral gap: scaling dimension of the lightest non-vacuum Virasoro primary'
+  value: '0.077483'
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table I']
+  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. The fitted primaries below $\Delta = 2$ are complete under the assumptions of [@mazac2026, p. S1].'
+
+operators:
+- name: '\phi_1'
+  Delta: '0.077483'
+  spin: 0
+  parity: unknown
+  global: {Z2: unknown}
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table I']
+  note: 'Lightest non-vacuum primary.'
+- name: '\phi_2'
+  Delta: '0.111082'
+  spin: 0
+  parity: unknown
+  global: {Z2: unknown}
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table I']
+  note: 'Second-lightest scalar.'
+
+relations:
+- type: orbifold_of
+  target: mazac-zheng-t7
+  note: 'Gauging the proposed $\mathbb{Z}_2$ of either theory gives the other [@mazac2026, Table I, p. 4]. Proposed.'
+
+references:
+- key: mazac2026
+  title: 1d bootstrap is all you need
+  authors: Mazáč, Zheng
+  year: 2026
+  arxiv: '2612.41365'
+  note: 'Version 2, with the seventeen candidates $T_1$–$T_{17}$ and the Supplemental Material (pages S1–S3). Version 1, titled "New irrational 2d CFTs from boundary bootstrap", had five candidates.'
+
+contributors: [Canonical111]

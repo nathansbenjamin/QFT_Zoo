@@ -1,0 +1,74 @@
+id: mazac-zheng-t11
+name: 'Candidate CFT $T_{11}$ ($c \approx 1.2021$)'
+short_name: '$T_{11}$'
+aliases: ['T11', '$T_{11}$', 'pure Virasoro CFT candidate', 'irrational CFT candidate']
+d: 2
+summary: 'Candidate compact unitary 2d CFT at $c \approx 1.2021$, $\Delta_{\rm gap} \approx 0.0734$, found by the boundary Virasoro bootstrap; no conserved currents beyond the stress tensor are seen. Proposed $S_3$ orbifold of $T_{13}$, with $\mathrm{Rep}(S_3)$ lines.'
+tags: [CFT, interacting, unitary, candidate]
+
+description: |
+  A candidate compact unitary CFT found by the boundary Virasoro bootstrap [@mazac2026]: crossing equations for four-point functions of operators on a conformal boundary, truncated and solved numerically, fix $c$ and the boundary data; disk and annulus sewing then give the bulk spectrum and three-point functions, which pass tests of modular invariance and sphere crossing [@mazac2026, App. B]. The evidence is numerical, and the existence of the theory is not established. No Virasoro primary conserved currents appear in its resolved spectrum; some of the searches excluded them by construction [@mazac2026, p. S1].
+
+  $T_{10}$, $T_{11}$, $T_{12}$ and $T_{13}$ have the same central charge and appear to be related by gaugings: $T_{13}$ has an $S_3$ symmetry, and gauging a $\mathbb{Z}_2$ subgroup gives $T_{10}$, gauging $\mathbb{Z}_3$ gives $T_{12}$ and gauging all of $S_3$ gives $T_{11}$; $T_{12}$ again has $S_3$ symmetry, with the roles of $T_{10}$ and $T_{11}$ exchanged, and $T_{10}$ and $T_{11}$ have non-invertible $\mathrm{Rep}(S_3)$ lines [@mazac2026, p. 4, Fig. 4]. In a test of this picture, the integer-spin part of the transposition-twisted sector of $T_{12}$, predicted from the local operators of $T_{10}$, was recovered in 32 levels to $10^{-4}$, and all 72 entries including half-integer spins agree to $2.3\times10^{-4}$ [@mazac2026, p. 4, p. S2]. Separate fits give $c = 1.20210670$ for $T_{10}$ and $T_{13}$ and $c = 1.20210624$ for $T_{11}$ and $T_{12}$; the spectral relations suggest one common value [@mazac2026, p. S1].
+
+  A scalar at $\Delta \approx 0.08178$ distinguishes $T_{11}$ from $T_{10}$ [@mazac2026, Fig. 4]. All 20 bulk primaries below $\Delta = 2$ recur at a second truncation [@mazac2026, Table S1].
+
+symmetry:
+  spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.2021$ — 2d conformal symmetry, with parity (assumed in the bootstrap [@mazac2026, App. A])'
+  supercharges: 0
+  global: 'Non-invertible lines of $\mathrm{Rep}(S_3)$, dual to the $S_3$ of $T_{13}$ (proposed [@mazac2026, p. 4]); like any $\mathrm{Rep}(S_3)$ lines they include an invertible $\mathbb{Z}_2$ line, the sign representation'
+  parity: true
+  global_group:
+    - {id: Z2, group: Z2, note: 'the invertible line of the proposed $\mathrm{Rep}(S_3)$ lines (the sign representation)'}
+
+quantities:
+- key: c
+  symbol: c
+  description: 'Central charge ($c_L = c_R$)'
+  value: '1.202106'
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table I']
+  note: 'Fit of truncated crossing equations on a conformal boundary; no error is stated. Separate fits give 1.20210670 for $T_{10}$, $T_{13}$ and 1.20210624 for $T_{11}$, $T_{12}$ [@mazac2026, p. S1].'
+- key: gap
+  symbol: '\Delta_{\rm gap}'
+  description: 'Spectral gap: scaling dimension of the lightest non-vacuum Virasoro primary'
+  value: '0.073363'
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table I']
+  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. The fitted primaries below $\Delta = 2$ are complete under the assumptions of [@mazac2026, p. S1].'
+
+operators:
+- name: '\phi_1'
+  Delta: '0.073363'
+  spin: 0
+  parity: unknown
+  global: {Z2: unknown}
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table I']
+  note: 'Lightest non-vacuum primary.'
+- name: '\phi_2'
+  Delta: '0.081776'
+  spin: 0
+  parity: unknown
+  global: {Z2: unknown}
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table I']
+  note: 'Second-lightest scalar.'
+
+relations:
+- type: orbifold_of
+  target: mazac-zheng-t13
+  note: 'By the whole proposed $S_3$ of $T_{13}$ [@mazac2026, p. 4, Fig. 4]. Proposed.'
+- type: orbifold_of
+  target: mazac-zheng-t12
+  note: 'By a $\mathbb{Z}_2$ subgroup of the proposed $S_3$ of $T_{12}$ [@mazac2026, p. 4, Fig. 4]. Proposed.'
+
+references:
+- key: mazac2026
+  title: 1d bootstrap is all you need
+  authors: Mazáč, Zheng
+  year: 2026
+  arxiv: '2612.41365'
+  note: 'Version 2, with the seventeen candidates $T_1$–$T_{17}$ and the Supplemental Material (pages S1–S3). Version 1, titled "New irrational 2d CFTs from boundary bootstrap", had five candidates.'
+
+contributors: [Canonical111]
