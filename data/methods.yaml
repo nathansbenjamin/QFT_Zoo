@@ -22,9 +22,10 @@ methods:
   - abbr: CB
     name: Numerical conformal bootstrap
     description: >-
-      Crossing symmetry and unitarity of four-point functions, imposed numerically (usually by semidefinite
-      programming), exclude regions of CFT data. Gives rigorous bounds or islands, or estimates where stated
-      in the qualifier (`CB, non-rigorous error`).
+      Crossing symmetry and unitarity, imposed numerically on four-point functions (usually by semidefinite
+      programming) or, in the modular bootstrap, on the torus partition function (qualifier `modular`), exclude
+      regions of CFT data. Gives rigorous bounds or islands, or estimates where stated in the qualifier
+      (`CB, non-rigorous error`).
     links:
       - {label: Wikipedia, url: 'https://en.wikipedia.org/wiki/Conformal_bootstrap'}
 
@@ -42,8 +43,9 @@ methods:
     name: Truncated conformal bootstrap
     parent: CB
     description: >-
-      Gliozzi's method: keeps a few operators in the crossing equations and solves the truncated system
-      (vanishing minors). Works without unitarity, e.g. for Lee–Yang; no rigorous error.
+      Keeps a few operators in the crossing equations and solves the truncated system: Gliozzi's vanishing
+      minors, or a least-squares fit of the truncated equations with the heavier operators modelled. Works
+      without unitarity, e.g. for Lee–Yang; no rigorous error.
     links:
       - {label: 'Wikipedia: conformal bootstrap', url: 'https://en.wikipedia.org/wiki/Conformal_bootstrap'}
       - {label: 'Gliozzi (2013)', url: 'https://arxiv.org/abs/1307.3111'}

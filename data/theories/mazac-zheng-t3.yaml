@@ -1,0 +1,179 @@
+id: mazac-zheng-t3
+name: 'Candidate CFT $T_3$ ($c \approx 1.1621$)'
+short_name: 'Candidate $T_3$'
+aliases: ['T3', '$T_3$', 'pure Virasoro CFT candidate', 'irrational CFT candidate']
+d: 2
+summary: 'Candidate compact unitary 2d CFT at $c \approx 1.1621$, $\Delta_{\rm gap} \approx 0.0781$, found by the boundary Virasoro bootstrap; no conserved currents beyond the stress tensor are seen. Proposed non-invertible $SO(3)_7$ symmetry lines.'
+tags: [CFT, interacting, unitary, candidate]
+
+description: |
+  A candidate compact unitary CFT found by the boundary Virasoro bootstrap [@mazac2026]: crossing equations for four-point functions of operators on a conformal boundary, truncated and solved numerically, fix $c$ and the boundary data; disk and annulus sewing then give the bulk spectrum and three-point functions, which pass tests of modular invariance and sphere crossing [@mazac2026, App. B]. The evidence is numerical, and the existence of the theory is not established. No Virasoro primary conserved currents are seen in any of the seventeen candidates [@mazac2026, p. 3]; some of the searches excluded them by construction [@mazac2026, p. S1].
+
+  The data point to non-invertible topological lines forming $SO(3)_7$, the integer-spin part of $SU(2)_7$: assigning the thirteen relevant scalars to its four sectors accounts for exactly the 129 of their 455 three-point functions that appear to vanish (all below $6.9\times10^{-5}$ before these selection rules were imposed, the other 326 above $7.7\times10^{-4}$), and two pairs of boundary $g$-functions have ratios 1.879386 and 1.879384, close to $2\cos(\pi/9) = 1.879385\ldots$, the quantum dimension of the generating line [@mazac2026, pp. 3–4]. The lines would make $T_3$ self-dual under three different generalized gaugings [@mazac2026, p. 4, Eq. (4)].
+
+  Assuming these lines, $1 < c \le 1.163$ and at most one singlet scalar below $\Delta = 2$, the iterative modular bootstrap bounds $c$ and $\Delta_{\rm gap}$ to within $2.3\times10^{-13}$ and $4.2\times10^{-14}$ and forces exactly one such singlet, at $\Delta \simeq 1.16562$ [@zheng2026, Tables 1–2, Sec. 3]. Tensor network renormalization of a lattice model whose spins take six values reproduces the relevant scalars to r.m.s. $4.1\times10^{-3}$ [@mazac2026, Table II].
+
+symmetry:
+  spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.1621$ — 2d conformal symmetry, with parity (assumed in the bootstrap [@zheng2026, Sec. 3])'
+  supercharges: 0
+  global: 'Non-invertible topological lines $L$, $M$, $N$ with the fusion rules of $SO(3)_7$, the integer-spin part of $SU(2)_7$ (spins 3, 1, 2), $L^2 = 1 + M$, $M^2 = 1 + M + N$, $N^2 = 1 + L + M + N$; no invertible symmetry (proposed from selection rules in the data [@mazac2026, pp. 3–4, Eq. (4)])'
+  parity: true
+  global_group: []
+
+quantities:
+- key: c
+  symbol: c
+  description: 'Central charge ($c_L = c_R$)'
+  value: '1.16207791732924(23)'
+  method: 'CB, modular, rigorous under assumptions'
+  refs: ['zheng2026, Table 1']
+  note: 'Conditional bounds from the iterative modular bootstrap, assuming a compact unitary bosonic CFT with a unique vacuum, $c_L = c_R$, parity, the proposed $SO(3)_7$ lines, $1 < c \le 1.163$ and at most one singlet scalar below $\Delta = 2$ [@zheng2026, Table 2]. Parentheses give the maximum deviation, rounded outward.'
+- symbol: c
+  description: 'Central charge ($c_L = c_R$)'
+  value: '1.16207792'
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table I']
+  note: 'Fit of truncated crossing equations on a conformal boundary; no error is stated.'
+- key: gap
+  symbol: '\Delta_{\rm gap}'
+  description: 'Spectral gap: scaling dimension of the lightest non-vacuum Virasoro primary'
+  value: '0.078077436527534(42)'
+  method: 'CB, modular, rigorous under assumptions'
+  refs: ['zheng2026, Table 1']
+  note: 'Conditional bounds on the lightest scalar from the iterative modular bootstrap, assuming a compact unitary bosonic CFT with a unique vacuum, $c_L = c_R$, parity, the proposed $SO(3)_7$ lines, $1 < c \le 1.163$ and at most one singlet scalar below $\Delta = 2$ [@zheng2026, Table 2]. Parentheses give the maximum deviation, rounded outward.'
+- symbol: '\Delta_{\rm gap}'
+  description: 'Spectral gap: scaling dimension of the lightest non-vacuum Virasoro primary'
+  value: '0.078077'
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming a distinct primary of each fitted spin near each fitted dimension below $\Delta = 2.72$, $c$ within $10^{-5}$ of its fit and $\Delta \ge 0.055$ for any other primary [@mazac2026, p. S1].'
+
+operators:
+- name: '\phi_1'
+  Delta: '0.078077'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'Lightest non-vacuum primary. In the $N$ sector of the proposed $SO(3)_7$ lines [@mazac2026, Table II].'
+- name: '\phi_1'
+  Delta: '0.078077436527534(42)'
+  spin: 0
+  parity: unknown
+  method: 'CB, modular, rigorous under assumptions'
+  refs: ['zheng2026, Table 1']
+  note: 'Lightest non-vacuum primary. Conditional bounds, under the assumptions given with $\Delta_{\rm gap}$ (Other data). Its $SO(3)_7$ sector $N$ is the one proposed in [@mazac2026, Table II].'
+- name: '\phi_2'
+  Delta: '0.105416'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'In the $M$ sector of the proposed $SO(3)_7$ lines [@mazac2026, Table II].'
+- name: '\phi_3'
+  Delta: '0.160819'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'In the $L$ sector of the proposed $SO(3)_7$ lines [@mazac2026, Table II].'
+- name: '\phi_4'
+  Delta: '0.213454'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'In the $N$ sector of the proposed $SO(3)_7$ lines [@mazac2026, Table II].'
+- name: '\phi_5'
+  Delta: '0.296951'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'In the $M$ sector of the proposed $SO(3)_7$ lines [@mazac2026, Table II].'
+- name: '\phi_6'
+  Delta: '0.783758'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'In the $N$ sector of the proposed $SO(3)_7$ lines [@mazac2026, Table II].'
+- name: '\phi_7'
+  Delta: '0.944422'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'In the $L$ sector of the proposed $SO(3)_7$ lines [@mazac2026, Table II].'
+- name: '\phi_8'
+  Delta: '0.985408'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'In the $M$ sector of the proposed $SO(3)_7$ lines [@mazac2026, Table II].'
+- name: '\phi_9'
+  Delta: '1.165620'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'Singlet under the proposed $SO(3)_7$ lines: the only relevant one [@mazac2026, p. 3].'
+- name: '\phi_{10}'
+  Delta: '1.207705'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'In the $N$ sector of the proposed $SO(3)_7$ lines [@mazac2026, Table II].'
+- name: '\phi_{11}'
+  Delta: '1.443994'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'In the $L$ sector of the proposed $SO(3)_7$ lines [@mazac2026, Table II].'
+- name: '\phi_{12}'
+  Delta: '1.465544'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'In the $M$ sector of the proposed $SO(3)_7$ lines [@mazac2026, Table II].'
+- name: '\phi_{13}'
+  Delta: '1.826640'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'In the $N$ sector of the proposed $SO(3)_7$ lines [@mazac2026, Table II].'
+- name: '\chi_1,\ \bar\chi_1'
+  Delta: '1.265147'
+  spin: 1
+  parity: pair
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'Lightest spin-1 primary and its parity image.'
+- name: '\chi_2,\ \bar\chi_2'
+  Delta: '2.042551'
+  spin: 2
+  parity: pair
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'Lightest spin-2 primary and its parity image. The stress tensor, a descendant of the vacuum, lies below it.'
+
+references:
+- key: mazac2026
+  title: 1d bootstrap is all you need
+  authors: Mazáč, Zheng
+  year: 2026
+  arxiv: '2612.41365'
+  note: 'Version 2, with the seventeen candidates $T_1$–$T_{17}$ and the Supplemental Material (pages S1–S3). Version 1, titled "New irrational 2d CFTs from boundary bootstrap", had five candidates.'
+- key: zheng2026
+  title: Reconstructing 2D CFT Spectra with the Iterative Modular Bootstrap
+  authors: Zheng
+  year: 2026
+  arxiv: '2612.45162'
+  note: 'Version 1. Conditional bounds on $c$ and the scalar gap (Table 1) under the assumptions of Table 2.'
+
+contributors: [Canonical111]

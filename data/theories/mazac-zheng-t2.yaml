@@ -1,0 +1,175 @@
+id: mazac-zheng-t2
+name: 'Candidate CFT $T_2$ ($c \approx 1.1481$)'
+short_name: 'Candidate $T_2$'
+aliases: ['T2', '$T_2$', 'pure Virasoro CFT candidate', 'irrational CFT candidate']
+d: 2
+summary: 'Candidate compact unitary 2d CFT at $c \approx 1.1481$, $\Delta_{\rm gap} \approx 0.0660$, found by the boundary Virasoro bootstrap; no conserved currents beyond the stress tensor are seen. No internal symmetry seen.'
+tags: [CFT, interacting, unitary, candidate]
+
+description: |
+  A candidate compact unitary CFT found by the boundary Virasoro bootstrap [@mazac2026]: crossing equations for four-point functions of operators on a conformal boundary, truncated and solved numerically, fix $c$ and the boundary data; disk and annulus sewing then give the bulk spectrum and three-point functions, which pass tests of modular invariance and sphere crossing [@mazac2026, App. B]. The evidence is numerical, and the existence of the theory is not established. No Virasoro primary conserved currents are seen in any of the seventeen candidates [@mazac2026, p. 3]; some of the searches excluded them by construction [@mazac2026, p. S1].
+
+  No internal symmetry is seen: its thirteen relevant scalars have distinct dimensions and non-zero three-point functions with themselves, which rules out an ordinary internal symmetry acting on them [@mazac2026, p. 3]. Mazáč and Zheng propose, tentatively, an RG flow from $T_2$ to the charge-conjugation orbifold of the five-state parafermions: at cubic order in conformal perturbation theory the four lightest scalars match to 0.003, but only about 40% of the drop in $c$ is recovered [@mazac2026, p. 3, p. S3].
+
+  With no internal symmetry imposed the iterative modular bootstrap narrows $c$ but leaves the input interval for the lightest scalar unchanged; from round 22 to round 62 the bounds stayed fixed, so whether its assumptions isolate the theory is unresolved, and an unidentified symmetry is one possible explanation [@zheng2026, Tables 1–2, Sec. 3]. Tensor network renormalization of a lattice model whose spins take six values reproduces the relevant scalars to r.m.s. $2.8\times10^{-3}$ [@mazac2026, Table II].
+
+symmetry:
+  spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.1481$ — 2d conformal symmetry, with parity (assumed in the bootstrap [@mazac2026, App. A; @zheng2026, Sec. 3])'
+  supercharges: 0
+  global: 'None seen [@mazac2026, Table I]'
+  parity: true
+  global_group: []
+
+quantities:
+- key: c
+  symbol: c
+  description: 'Central charge ($c_L = c_R$)'
+  value: '1.148117(34)'
+  method: 'CB, modular, rigorous under assumptions'
+  refs: ['zheng2026, Table 1']
+  note: 'Conditional bounds from the iterative modular bootstrap, assuming a compact unitary bosonic CFT with a unique vacuum, $c_L = c_R$, parity, no internal symmetry imposed, $1.147 \le c \le 1.149$, and intervals of radius $10^{-5}$ around the thirteen scalar dimensions below $\Delta = 2$ fitted in [@mazac2026], taken as the complete list there with one scalar per interval, counted with multiplicity. Whether these assumptions isolate the theory is unresolved: from round 22 to round 62 of the iteration the bounds stayed fixed [@zheng2026, Sec. 3] [@zheng2026, Table 2]. Parentheses give the maximum deviation, rounded outward.'
+- symbol: c
+  description: 'Central charge ($c_L = c_R$)'
+  value: '1.14810343'
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table I']
+  note: 'Fit of truncated crossing equations on a conformal boundary; no error is stated.'
+- key: gap
+  symbol: '\Delta_{\rm gap}'
+  description: 'Spectral gap: scaling dimension of the lightest non-vacuum Virasoro primary'
+  value: '0.0659702'
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming a distinct primary of each fitted spin near each fitted dimension below $\Delta = 2.72$, $c$ within $10^{-5}$ of its fit and $\Delta \ge 0.055$ for any other primary [@mazac2026, p. S1].'
+
+operators:
+- name: '\phi_1'
+  Delta: '0.0659702'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'Lightest non-vacuum primary.'
+- name: '\phi_2'
+  Delta: '0.1160749'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+- name: '\phi_3'
+  Delta: '0.1569406'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+- name: '\phi_4'
+  Delta: '0.2180032'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+- name: '\phi_5'
+  Delta: '0.2954257'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+- name: '\phi_6'
+  Delta: '0.7811198'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+- name: '\phi_7'
+  Delta: '0.8548527'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+- name: '\phi_8'
+  Delta: '1.0553664'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+- name: '\phi_9'
+  Delta: '1.1796830'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+- name: '\phi_{10}'
+  Delta: '1.1881788'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+- name: '\phi_{11}'
+  Delta: '1.3971537'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+- name: '\phi_{12}'
+  Delta: '1.4656061'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+- name: '\phi_{13}'
+  Delta: '1.8196708'
+  spin: 0
+  parity: unknown
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+- name: '\chi_1,\ \bar\chi_1'
+  Delta: '1.2206623'
+  spin: 1
+  parity: pair
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'Lightest spin-1 primary and its parity image.'
+- name: '\chi_2,\ \bar\chi_2'
+  Delta: '2.0472570'
+  spin: 2
+  parity: pair
+  method: 'CB-trunc, boundary bootstrap'
+  refs: ['mazac2026, Table II']
+  note: 'Lightest spin-2 primary and its parity image. The stress tensor, a descendant of the vacuum, lies below it.'
+
+relations:
+- type: flows_to
+  id: t2-to-pf5-c
+  target: pf5-c
+  note: 'Proposed, tentatively: perturbing by the scalar at $\Delta \approx 1.81967$ and tuning the other relevant couplings. At cubic order in conformal perturbation theory the four lightest scalar dimensions at the fixed point agree with those of $\mathrm{PF}_5/C$ to 0.003, but the fifth is 0.384 instead of $1/2$, and only about 40% of the drop in $c$ is recovered [@mazac2026, p. 3, p. S3].'
+  flow:
+    identification:
+      status: conjectured
+      method: 'conformal perturbation theory at cubic order (tentative)'
+      refs: ['mazac2026, p. 3, p. S3']
+    deformations:
+      - operator: '\phi_{13}'
+        coupling: 'g'
+        Delta: '1.81967'
+        refs: ['mazac2026, p. 3']
+    tuned:
+      - operator: '\phi_1, \ldots, \phi_{12}'
+        coupling: 'g_1, \ldots, g_{12}'
+        condition: 'tuned to reach the fixed point'
+        refs: ['mazac2026, p. 3']
+
+references:
+- key: mazac2026
+  title: 1d bootstrap is all you need
+  authors: Mazáč, Zheng
+  year: 2026
+  arxiv: '2612.41365'
+  note: 'Version 2, with the seventeen candidates $T_1$–$T_{17}$ and the Supplemental Material (pages S1–S3). Version 1, titled "New irrational 2d CFTs from boundary bootstrap", had five candidates.'
+- key: zheng2026
+  title: Reconstructing 2D CFT Spectra with the Iterative Modular Bootstrap
+  authors: Zheng
+  year: 2026
+  arxiv: '2612.45162'
+  note: 'Version 1. Conditional bounds on $c$ and the scalar gap (Table 1) under the assumptions of Table 2.'
+
+contributors: [Canonical111]

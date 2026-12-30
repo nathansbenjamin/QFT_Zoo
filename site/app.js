@@ -88,6 +88,9 @@ function citeNum(id, key) {
   }
   return CITES.num.get(k);
 }
+/** The reference-list item of citation number n: the paper may be cited under several entries' keys, but it is
+ *  listed once, under the first of them (refItem gives that item the id `ref-<entry>/<key>`). */
+const citeTarget = (n) => { const { id, r } = CITES.list[n - 1]; return `${id}/${r.key}`; };
 const splitRef = (k) => { const i = String(k).indexOf(","); return i < 0 ? [String(k).trim(), ""] : [k.slice(0, i).trim(), k.slice(i + 1).trim()]; };
 /** One bracket for several sources: parts = [[entry id, key, locator html]]. */
 function citeBracket(parts) {
@@ -98,7 +101,7 @@ function citeBracket(parts) {
     const label = `${n ?? "?"}${loc ? `, ${loc}` : ""}`;
     return n == null
       ? `<span class="cite-missing" title="${esc(`${id}: no reference ${key}`)}">${esc(key)}${loc ? `, ${loc}` : ""}</span>`
-      : `<a class="cite" href="#" data-ref="${esc(`${id}/${key}`)}">${label}</a>`;
+      : `<a class="cite" href="#" data-ref="${esc(citeTarget(n))}">${label}</a>`;
   });
   return bits.length ? `<span class="cite-group">[${bits.join("; ")}]</span>` : "";
 }
@@ -2446,6 +2449,7 @@ const SVGNS = "http://www.w3.org/2000/svg";
 const LANDSCAPE = { range: "window", family: "" };
 const KIND_LABEL = {
   theory: "Individual theory",
+  candidate: "Candidate theory (numerical evidence; existence not established)",
   member: "Member of a family (minimal models, parafermions, …)",
   continuous: "Continuous family at c = 1 (circle, orbifold)",
 };
@@ -2457,7 +2461,10 @@ function svgEl(name, attrs = {}, parent) {
   return el;
 }
 
-/** All plottable 2d data: individual theories, family members, continuous spans. */
+/** A proposed theory whose existence is not established (tag `candidate`): drawn as an open circle. */
+const isCandidate = (t) => (t.tags || []).includes("candidate");
+
+/** All plottable 2d data: individual theories, family members, continuous spans; candidates marked as such. */
 function landscapeData() {
   const points = [];
   const spans = [];
@@ -2471,7 +2478,7 @@ function landscapeData() {
       (m.entries || []).forEach((id) => familyMemberEntries.add(id));
       points.push({
         c: m.c_num, gap: m.gap_num, cs: m.c, gs: m.gap, fam: t, member: m,
-        kind: continuous ? "continuous" : "member",
+        kind: continuous ? "continuous" : isCandidate(t) ? "candidate" : "member",
         link: m.entries?.length ? m.entries[0] : t.id,
       });
     }
@@ -2479,7 +2486,7 @@ function landscapeData() {
   for (const t of DB.theories) {
     if (t.d !== 2 || t.family || t.c_num == null || t.gap_num == null || familyMemberEntries.has(t.id)) continue;
     const q = Object.fromEntries(t.quantities.filter((x) => x.key).map((x) => [x.key, x.value]));
-    points.push({ c: t.c_num, gap: t.gap_num, cs: q.c, gs: q.gap, theory: t, kind: "theory", link: t.id });
+    points.push({ c: t.c_num, gap: t.gap_num, cs: q.c, gs: q.gap, theory: t, kind: isCandidate(t) ? "candidate" : "theory", link: t.id });
   }
   return { points, spans };
 }
@@ -2502,7 +2509,8 @@ function viewLandscape() {
       <h1>2d CFT landscape</h1>
       <p class="lede">Every unitary compact 2d CFT in the zoo with known central charge $c$ and spectral gap
         $\\Delta_{\\rm gap}$ (lightest non-vacuum Virasoro primary). Infinite families are drawn member by member;
-        hover a point for the theories there, click to open its page.</p>
+        hover a point for the theories there, click to open its page. Open circles are candidate theories, supported
+        by numerical evidence but not established.</p>
     </header>
     <div class="viz-controls">
       <div class="chips" role="group" aria-label="Range of c">
@@ -2521,6 +2529,7 @@ function viewLandscape() {
       <ul class="legend" aria-label="Legend">
         <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="var(--series-1)"/></svg>${KIND_LABEL.theory}</li>
         <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="var(--series-2)"/></svg>${KIND_LABEL.member}</li>
+        <li><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4" fill="none" stroke="var(--series-1)" stroke-width="2"/></svg>${KIND_LABEL.candidate}</li>
         <li><svg width="14" height="14" aria-hidden="true"><rect x="4" y="1" width="6" height="12" rx="3" fill="var(--series-3)"/></svg>${KIND_LABEL.continuous.replace("c = 1", tex("c=1"))}</li>
       </ul>
       <div class="chart-wrap" id="chart"></div>
@@ -2530,7 +2539,7 @@ function viewLandscape() {
       <summary>Table view (${points.length} points)</summary>
       <div class="table-wrap"><table class="data"><thead><tr><th>${tex("c")}</th><th>${tex("\\Delta_{\\rm gap}")}</th><th>Theory</th><th>Kind</th></tr></thead>
       <tbody>${[...points].sort((a, b) => a.c - b.c || a.gap - b.gap)
-        .map((p) => `<tr><td>${tex(p.cs)}</td><td>${tex(p.gs)}</td><td><a href="#/theory/${encodeURIComponent(p.link)}">${pointLabel(p)}</a></td><td class="muted">${p.kind === "theory" ? "individual" : p.kind === "member" ? "family member" : "c = 1 branch"}</td></tr>`)
+        .map((p) => `<tr><td>${tex(p.cs)}</td><td>${tex(p.gs)}</td><td><a href="#/theory/${encodeURIComponent(p.link)}">${pointLabel(p)}</a></td><td class="muted">${p.kind === "theory" ? "individual" : p.kind === "candidate" ? "candidate" : p.kind === "member" ? "family member" : "c = 1 branch"}</td></tr>`)
         .join("")}</tbody></table></div>
     </details>`;
   // Render the $...$ in the lede.
@@ -2614,9 +2623,10 @@ function drawLandscape(points, spans) {
     if (!groups.has(k)) groups.set(k, { c: p.c, gap: p.gap, items: [] });
     groups.get(k).items.push(p);
   }
-  const order = { continuous: 0, member: 1, theory: 2 };
+  const rank = { continuous: 0, candidate: 1, member: 2, theory: 3 }; // a shared mark takes its most established kind
+  const order = { continuous: 0, member: 1, theory: 2, candidate: 3 }; // drawing order: rings last, so filled marks show through
   const marks = [...groups.values()].map((g) => {
-    g.kind = g.items.map((p) => p.kind).sort((a, b) => order[b] - order[a])[0];
+    g.kind = g.items.map((p) => p.kind).sort((a, b) => rank[b] - rank[a])[0];
     g.on = !LANDSCAPE.family || g.items.some((p) => p.fam?.id === LANDSCAPE.family || p.link === LANDSCAPE.family);
     g.x = X(g.c);
     g.y = Y(g.gap);
@@ -2628,14 +2638,43 @@ function drawLandscape(points, spans) {
     g.el = svgEl("circle", { cx: g.x, cy: g.y, r: g.on && LANDSCAPE.family ? 5 : 4, class: `dot ${g.kind}${g.on ? "" : " dim"}` }, layer);
   }
 
-  // Hover: nearest mark within 24px (in screen pixels); click opens or pins.
-  let active = null, pinned = false;
+  // Hover: nearest mark within 24px (in screen pixels), listed with every mark that overlaps it; click opens or pins.
+  let active = null, pinned = false, shown = null;
+  const overlapping = (g) => marks.filter((h) => (h.x - g.x) ** 2 + (h.y - g.y) ** 2 <= 8 ** 2)
+    .sort((h, k) => ((h.x - g.x) ** 2 + (h.y - g.y) ** 2) - ((k.x - g.x) ** 2 + (k.y - g.y) ** 2));
+  // The pages a click can lead to: one row per page (a family's members at overlapping points share its row).
+  const destinations = (g) => {
+    const rows = new Map();
+    for (const p of overlapping(g).flatMap((h) => h.items)) {
+      if (!rows.has(p.link)) rows.set(p.link, []);
+      rows.get(p.link).push(p);
+    }
+    return [...rows.entries()];
+  };
+  const HOVER_ROWS = 8;
   const show = (g, clientX, clientY) => {
     if (active && active !== g) active.el.classList.remove("hover");
     active = g;
     g.el.classList.add("hover");
-    const items = g.items.map((p) => `<li><a href="#/theory/${encodeURIComponent(p.link)}">${pointLabel(p)}</a></li>`).join("");
-    tip.innerHTML = `<div class="tip-value">${tex(`c = ${g.items[0].cs}`)} &nbsp; ${tex(`\\Delta_{\\rm gap} = ${g.items[0].gs}`)}</div><ul>${items}</ul>`;
+    const key = `${marks.indexOf(g)}|${pinned}`;
+    if (shown !== key) { // render only when the mark (or pinned state) changes
+      shown = key;
+      const dest = destinations(g);
+      if (overlapping(g).length === 1) {
+        const items = g.items.map((p) => `<li><a href="#/theory/${encodeURIComponent(p.link)}">${pointLabel(p)}</a></li>`).join("");
+        tip.innerHTML = `<div class="tip-value">${tex(`c = ${g.items[0].cs}`)} &nbsp; ${tex(`\\Delta_{\\rm gap} = ${g.items[0].gs}`)}</div><ul>${items}</ul>`;
+      } else {
+        // Overlapping marks: each theory with its own coordinates; a family's members there share one row.
+        const row = ([link, ps]) => `<li><a href="#/theory/${encodeURIComponent(link)}">${
+          ps.length === 1 ? pointLabel(ps[0]) : md(ps[0].fam?.name ?? ps[0].theory?.name ?? link, true)}</a>
+          <span class="muted">${ps.length === 1 ? `${tex(`c = ${ps[0].cs}`)}, ${tex(`\\Delta_{\\rm gap} = ${ps[0].gs}`)}`
+            : `${ps.length} members here`}</span></li>`;
+        const list = pinned ? dest : dest.slice(0, HOVER_ROWS);
+        const more = dest.length - list.length;
+        tip.innerHTML = `<div class="tip-value">Overlapping points</div><ul>${list.map(row).join("")}</ul>${
+          more ? `<div class="muted">and ${more} more: click to list them all</div>` : ""}`;
+      }
+    }
     tip.hidden = false;
     const box = app.querySelector(".viz-root").getBoundingClientRect();
     const left = Math.min(clientX - box.left + 14, box.width - tip.offsetWidth - 4);
@@ -2646,6 +2685,7 @@ function drawLandscape(points, spans) {
     if (pinned) return;
     if (active) active.el.classList.remove("hover");
     active = null;
+    shown = null;
     tip.hidden = true;
   };
   const nearest = (evt) => {
@@ -2670,11 +2710,10 @@ function drawLandscape(points, spans) {
   svg.addEventListener("click", (e) => {
     const g = nearest(e);
     if (!g) { pinned = false; hide(); return; }
-    const links = new Set(g.items.map((p) => p.link));
-    if (links.size === 1) { location.hash = `#/theory/${encodeURIComponent([...links][0])}`; return; }
-    pinned = false;
+    const dest = destinations(g);
+    if (dest.length === 1) { location.hash = `#/theory/${encodeURIComponent(dest[0][0])}`; return; }
+    pinned = true; // several theories here: keep the full list open so its links can be clicked
     show(g, e.clientX, e.clientY);
-    pinned = true; // several theories here: keep the list open so its links can be clicked
   });
 }
 
@@ -2999,6 +3038,7 @@ app.addEventListener("click", (e) => {
       filters.q = "";
       filters.d.clear();
       filters.tags = new Set([tag]);
+      filters.spectrum = false;
       location.hash = "#/catalogue";
     }
   }

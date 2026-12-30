@@ -1,7 +1,7 @@
 id: pf5
 name: '$\mathrm{PF}_5$ ($\mathbb{Z}_5$ parafermions)'
 d: 2
-summary: 'The $\mathbb{Z}_5$ parafermion CFT $SU(2)_5/U(1)$ with the diagonal invariant; the lowest central charge above $c = 1$ among the theories listed here.'
+summary: 'The $\mathbb{Z}_5$ parafermion CFT $SU(2)_5/U(1)$ with the diagonal invariant; the lowest central charge above $c = 1$ among the rational theories listed here.'
 tags: [CFT, interacting, unitary, rational, coset]
 
 symmetry:
@@ -38,6 +38,24 @@ relations:
 - type: member_of
   target: zk-parafermions
   at: 5
+- type: flows_to
+  id: to-t1
+  target: mazac-zheng-t1
+  note: 'Proposed: a perturbation by the second thermal operator and the real parafermion bilinear, both even under charge conjugation $C$, along which $C$ becomes the $\mathbb{Z}_2$ symmetry $\eta$ of $T_1$. Including all seven $C$-even relevant couplings, cubic conformal perturbation theory finds a fixed point with six even and five odd relevant directions, as in $T_1$, and the two lightest twist fields at 0.0881 and 0.2236 against 0.0895 and 0.2262 in $T_1$; in a lattice model started near the integrable $\mathrm{PF}_5$ point, the order and disorder dimensions approach the gap of $T_1$ from opposite sides [@mazac2026, p. 3, p. 5, Fig. 3, p. S3].'
+  flow:
+    identification:
+      status: conjectured
+      method: 'conformal perturbation theory at cubic order; tensor network renormalization of a lattice model'
+      refs: ['mazac2026, p. 3, Fig. 3']
+    deformations:
+      - operator: '\epsilon_2'
+        coupling: 'g_\epsilon'
+        note: 'The second thermal operator, even under charge conjugation $C$.'
+        refs: ['mazac2026, p. 3']
+      - operator: '\text{real parafermion bilinear}'
+        coupling: 'g_\psi'
+        note: 'Even under $C$. The cubic-order calculation that finds the fixed point includes all seven $C$-even relevant couplings.'
+        refs: ['mazac2026, p. 3']
 
 references:
 - key: gepnerqiu1987
@@ -52,5 +70,11 @@ references:
   year: 1984
   journal: Adv. Math. 53, 125
   doi: '10.1016/0001-8708(84)90032-X'
+- key: mazac2026
+  title: 1d bootstrap is all you need
+  authors: Mazáč, Zheng
+  year: 2026
+  arxiv: '2612.41365'
+  note: 'Version 2. The proposed RG flow to the candidate CFT $T_1$ (p. 3, Fig. 3, p. S3).'
 
-contributors: [nathansbenjamin]
+contributors: [nathansbenjamin, Canonical111]
