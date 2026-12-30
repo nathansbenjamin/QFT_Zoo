@@ -2639,22 +2639,41 @@ function drawLandscape(points, spans) {
   }
 
   // Hover: nearest mark within 24px (in screen pixels), listed with every mark that overlaps it; click opens or pins.
-  let active = null, pinned = false;
-  const overlapping = (g) => marks.filter((h) => (h.x - g.x) ** 2 + (h.y - g.y) ** 2 <= 8 ** 2);
+  let active = null, pinned = false, shown = null;
+  const overlapping = (g) => marks.filter((h) => (h.x - g.x) ** 2 + (h.y - g.y) ** 2 <= 8 ** 2)
+    .sort((h, k) => ((h.x - g.x) ** 2 + (h.y - g.y) ** 2) - ((k.x - g.x) ** 2 + (k.y - g.y) ** 2));
+  // The pages a click can lead to: one row per page (a family's members at overlapping points share its row).
+  const destinations = (g) => {
+    const rows = new Map();
+    for (const p of overlapping(g).flatMap((h) => h.items)) {
+      if (!rows.has(p.link)) rows.set(p.link, []);
+      rows.get(p.link).push(p);
+    }
+    return [...rows.entries()];
+  };
+  const HOVER_ROWS = 8;
   const show = (g, clientX, clientY) => {
     if (active && active !== g) active.el.classList.remove("hover");
     active = g;
     g.el.classList.add("hover");
-    const near = overlapping(g);
-    if (near.length === 1) {
-      const items = g.items.map((p) => `<li><a href="#/theory/${encodeURIComponent(p.link)}">${pointLabel(p)}</a></li>`).join("");
-      tip.innerHTML = `<div class="tip-value">${tex(`c = ${g.items[0].cs}`)} &nbsp; ${tex(`\\Delta_{\\rm gap} = ${g.items[0].gs}`)}</div><ul>${items}</ul>`;
-    } else {
-      // Overlapping marks: every theory there, each with its own coordinates.
-      const all = near.flatMap((h) => h.items);
-      const items = all.map((p) => `<li><a href="#/theory/${encodeURIComponent(p.link)}">${pointLabel(p)}</a>
-        <span class="muted">${tex(`c = ${p.cs}`)}, ${tex(`\\Delta_{\\rm gap} = ${p.gs}`)}</span></li>`).join("");
-      tip.innerHTML = `<div class="tip-value">${all.length} theories at overlapping points</div><ul>${items}</ul>`;
+    const key = `${marks.indexOf(g)}|${pinned}`;
+    if (shown !== key) { // render only when the mark (or pinned state) changes
+      shown = key;
+      const dest = destinations(g);
+      if (overlapping(g).length === 1) {
+        const items = g.items.map((p) => `<li><a href="#/theory/${encodeURIComponent(p.link)}">${pointLabel(p)}</a></li>`).join("");
+        tip.innerHTML = `<div class="tip-value">${tex(`c = ${g.items[0].cs}`)} &nbsp; ${tex(`\\Delta_{\\rm gap} = ${g.items[0].gs}`)}</div><ul>${items}</ul>`;
+      } else {
+        // Overlapping marks: each theory with its own coordinates; a family's members there share one row.
+        const row = ([link, ps]) => `<li><a href="#/theory/${encodeURIComponent(link)}">${
+          ps.length === 1 ? pointLabel(ps[0]) : md(ps[0].fam?.name ?? ps[0].theory?.name ?? link, true)}</a>
+          <span class="muted">${ps.length === 1 ? `${tex(`c = ${ps[0].cs}`)}, ${tex(`\\Delta_{\\rm gap} = ${ps[0].gs}`)}`
+            : `${ps.length} members here`}</span></li>`;
+        const list = pinned ? dest : dest.slice(0, HOVER_ROWS);
+        const more = dest.length - list.length;
+        tip.innerHTML = `<div class="tip-value">Overlapping points</div><ul>${list.map(row).join("")}</ul>${
+          more ? `<div class="muted">and ${more} more: click to list them all</div>` : ""}`;
+      }
     }
     tip.hidden = false;
     const box = app.querySelector(".viz-root").getBoundingClientRect();
@@ -2666,6 +2685,7 @@ function drawLandscape(points, spans) {
     if (pinned) return;
     if (active) active.el.classList.remove("hover");
     active = null;
+    shown = null;
     tip.hidden = true;
   };
   const nearest = (evt) => {
@@ -2690,11 +2710,10 @@ function drawLandscape(points, spans) {
   svg.addEventListener("click", (e) => {
     const g = nearest(e);
     if (!g) { pinned = false; hide(); return; }
-    const links = new Set(overlapping(g).flatMap((h) => h.items.map((p) => p.link)));
-    if (links.size === 1) { location.hash = `#/theory/${encodeURIComponent([...links][0])}`; return; }
-    pinned = false;
+    const dest = destinations(g);
+    if (dest.length === 1) { location.hash = `#/theory/${encodeURIComponent(dest[0][0])}`; return; }
+    pinned = true; // several theories here: keep the full list open so its links can be clicked
     show(g, e.clientX, e.clientY);
-    pinned = true; // several theories here: keep the list open so its links can be clicked
   });
 }
 

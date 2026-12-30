@@ -50,11 +50,11 @@ relations:
     deformations:
       - operator: '\epsilon_2'
         coupling: 'g_\epsilon'
-        note: 'The second thermal operator, even under charge conjugation $C$. It is invariant under $C$, so they survive the orbifold.'
+        note: 'The second thermal operator of $\mathrm{PF}_5$; being even under charge conjugation $C$, it survives the orbifold.'
         refs: ['mazac2026, p. 3']
       - operator: '\text{real parafermion bilinear}'
         coupling: 'g_\psi'
-        note: 'Even under $C$. The fixed point found at cubic order involves all seven $C$-even relevant couplings.'
+        note: 'Even under $C$, so it survives the orbifold. The perturbative evidence was computed in $\mathrm{PF}_5$; this flow follows from that one by gauging $C$.'
         refs: ['mazac2026, p. 3']
 
 references:

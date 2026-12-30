@@ -11,7 +11,7 @@ description: |
 
   No internal symmetry is seen: its thirteen relevant scalars have distinct dimensions and non-zero three-point functions with themselves, which rules out an ordinary internal symmetry acting on them [@mazac2026, p. 3]. Mazáč and Zheng propose, tentatively, an RG flow from $T_2$ to the charge-conjugation orbifold of the five-state parafermions: at cubic order in conformal perturbation theory the four lightest scalars match to 0.003, but only about 40% of the drop in $c$ is recovered [@mazac2026, p. 3, p. S3].
 
-  With no symmetry imposed the iterative modular bootstrap bounds $c$ and the lightest scalar, but from round 22 to round 62 the bounds stayed fixed, so whether its assumptions isolate the theory is unresolved; an unidentified symmetry is one possible explanation [@zheng2026, Tables 1–2, Sec. 3]. Tensor network renormalization of a lattice model whose spins take six values reproduces the relevant scalars to r.m.s. $2.8\times10^{-3}$ [@mazac2026, Table II].
+  With no internal symmetry imposed the iterative modular bootstrap narrows $c$ but leaves the input interval for the lightest scalar unchanged; from round 22 to round 62 the bounds stayed fixed, so whether its assumptions isolate the theory is unresolved, and an unidentified symmetry is one possible explanation [@zheng2026, Tables 1–2, Sec. 3]. Tensor network renormalization of a lattice model whose spins take six values reproduces the relevant scalars to r.m.s. $2.8\times10^{-3}$ [@mazac2026, Table II].
 
 symmetry:
   spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.1481$ — 2d conformal symmetry, with parity (assumed in the bootstrap [@mazac2026, App. A; @zheng2026, Sec. 3])'
@@ -40,7 +40,7 @@ quantities:
   value: '0.0659702'
   method: 'CB-trunc, boundary bootstrap'
   refs: ['mazac2026, Table II']
-  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming the fitted primaries below $\Delta = 2.72$ exist near their fitted dimensions [@mazac2026, p. S1].'
+  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming a distinct primary of each fitted spin near each fitted dimension below $\Delta = 2.72$, $c$ within $10^{-5}$ of its fit and $\Delta \ge 0.055$ for any other primary [@mazac2026, p. S1].'
 
 operators:
 - name: '\phi_1'

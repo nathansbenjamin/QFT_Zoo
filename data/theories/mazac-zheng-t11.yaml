@@ -9,12 +9,12 @@ tags: [CFT, interacting, unitary, candidate]
 description: |
   A candidate compact unitary CFT found by the boundary Virasoro bootstrap [@mazac2026]: crossing equations for four-point functions of operators on a conformal boundary, truncated and solved numerically, fix $c$ and the boundary data; disk and annulus sewing then give the bulk spectrum and three-point functions, which pass tests of modular invariance and sphere crossing [@mazac2026, App. B]. The evidence is numerical, and the existence of the theory is not established. No Virasoro primary conserved currents are seen in any of the seventeen candidates [@mazac2026, p. 3]; some of the searches excluded them by construction [@mazac2026, p. S1].
 
-  $T_{10}$, $T_{11}$, $T_{12}$ and $T_{13}$ have the same central charge and appear to be related by gaugings: $T_{13}$ has an $S_3$ symmetry, and gauging a $\mathbb{Z}_2$ subgroup gives $T_{10}$, gauging $\mathbb{Z}_3$ gives $T_{12}$ and gauging all of $S_3$ gives $T_{11}$; $T_{12}$ again has $S_3$ symmetry, with the roles of $T_{10}$ and $T_{11}$ exchanged, and $T_{10}$ and $T_{11}$ have non-invertible $\mathrm{Rep}(S_3)$ lines [@mazac2026, p. 4, Fig. 4]. In a test of this picture, the integer-spin part of the transposition-twisted sector of $T_{12}$, predicted from the local operators of $T_{10}$, was recovered in 32 levels to $10^{-4}$, and all 72 entries including half-integer spins agree to $2.3\times10^{-4}$ [@mazac2026, p. 4, p. S2]. Separate fits give $c = 1.20210670$ for $T_{10}$ and $T_{13}$ and $c = 1.20210624$ for $T_{11}$ and $T_{12}$; the spectral relations suggest one common value [@mazac2026, p. S1].
+  $T_{10}$, $T_{11}$, $T_{12}$ and $T_{13}$ have the same central charge and appear to be related by gaugings: $T_{13}$ has an $S_3$ symmetry, and gauging a $\mathbb{Z}_2$ subgroup gives $T_{10}$, gauging $\mathbb{Z}_3$ gives $T_{12}$ and gauging all of $S_3$ gives $T_{11}$; $T_{12}$ again has $S_3$ symmetry, with the roles of $T_{10}$ and $T_{11}$ exchanged, and $T_{10}$ and $T_{11}$ have non-invertible $\mathrm{Rep}(S_3)$ lines [@mazac2026, p. 4, Fig. 4]. In a test of this picture, the integer-spin part of the transposition-twisted sector of $T_{12}$, predicted from the local operators of $T_{10}$, was recovered in 32 levels to $10^{-4}$, and all 72 entries including half-integer spins agree to $2.3\times10^{-4}$; these 72 comparisons come from 52 measurements, with reflection used to supply negative spins [@mazac2026, p. 4, p. S2]. Separate fits give $c = 1.20210670$ for $T_{10}$ and $T_{13}$ and $c = 1.20210624$ for $T_{11}$ and $T_{12}$; the spectral relations suggest one common value [@mazac2026, p. S1].
 
   A scalar at $\Delta \approx 0.08178$ distinguishes $T_{11}$ from $T_{10}$ [@mazac2026, Fig. 4]. All 20 bulk primaries below $\Delta = 2$ recur at a second truncation [@mazac2026, Table S1].
 
 symmetry:
-  spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.2021$ — 2d conformal symmetry; parity not recorded (the boundary search used reflection-invariant boundary conditions [@mazac2026, App. B], but bulk parity was not assumed or tested separately)'
+  spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.2021$ — 2d conformal symmetry; parity not recorded'
   supercharges: 0
   global: 'Non-invertible lines of $\mathrm{Rep}(S_3)$, dual to the $S_3$ of $T_{13}$ (proposed [@mazac2026, p. 4]); like any $\mathrm{Rep}(S_3)$ lines they include an invertible $\mathbb{Z}_2$ line, the sign representation'
   parity: false
@@ -41,7 +41,7 @@ quantities:
   value: '0.073363'
   method: 'CB-trunc, boundary bootstrap'
   refs: ['mazac2026, Table I']
-  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming the fitted primaries below $\Delta = 2.72$ exist near their fitted dimensions [@mazac2026, p. S1].'
+  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming a distinct primary of each fitted spin near each fitted dimension below $\Delta = 2.72$, $c$ within $10^{-5}$ of its fit and $\Delta \ge 0.055$ for any other primary [@mazac2026, p. S1].'
 
 operators:
 - name: '\phi_1'

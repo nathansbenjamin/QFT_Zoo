@@ -28,7 +28,7 @@ quantities:
   value: '1.17135451945(96)'
   method: 'CB, modular, rigorous under assumptions'
   refs: ['zheng2026, Table 1']
-  note: 'Conditional bounds from the iterative modular bootstrap, assuming a compact unitary bosonic CFT with a unique vacuum, $c_L = c_R$, parity, that $T_4$ and $T_5$ are related by gauging a non-anomalous $\mathbb{Z}_2$, $1.170 \le c \le 1.172$, and in each theory two scalars in intervals of radius $10^{-5}$ around the fitted values below $\Delta = 0.145$, one in $[0.145, 0.16)$ and at most one in $[0.16, 0.28)$ [@zheng2026, Table 2]. Parentheses give the maximum deviation, rounded outward.'
+  note: 'Conditional bounds from the iterative modular bootstrap, assuming a compact unitary bosonic CFT with a unique vacuum, $c_L = c_R$, parity, that $T_4$ and $T_5$ are related by gauging a non-anomalous $\mathbb{Z}_2$, $1.170 \le c \le 1.172$, and in each theory, as the complete list of scalars below $\Delta = 0.145$, exactly one scalar (counted with multiplicity) in each of two intervals of radius $10^{-5}$ around the values fitted in [@mazac2026, Table II], then one scalar in $[0.145, 0.16)$ and at most one in $[0.16, 0.28)$ [@zheng2026, Table 2]. Parentheses give the maximum deviation, rounded outward.'
 - symbol: c
   description: 'Central charge ($c_L = c_R$)'
   value: '1.17135450'
@@ -41,13 +41,13 @@ quantities:
   value: '0.05491246537(23)'
   method: 'CB, modular, rigorous under assumptions'
   refs: ['zheng2026, Table 1']
-  note: 'Conditional bounds on the lightest scalar from the iterative modular bootstrap, assuming a compact unitary bosonic CFT with a unique vacuum, $c_L = c_R$, parity, that $T_4$ and $T_5$ are related by gauging a non-anomalous $\mathbb{Z}_2$, $1.170 \le c \le 1.172$, and in each theory two scalars in intervals of radius $10^{-5}$ around the fitted values below $\Delta = 0.145$, one in $[0.145, 0.16)$ and at most one in $[0.16, 0.28)$ [@zheng2026, Table 2]. Parentheses give the maximum deviation, rounded outward.'
+  note: 'Conditional bounds on the lightest scalar from the iterative modular bootstrap, assuming a compact unitary bosonic CFT with a unique vacuum, $c_L = c_R$, parity, that $T_4$ and $T_5$ are related by gauging a non-anomalous $\mathbb{Z}_2$, $1.170 \le c \le 1.172$, and in each theory, as the complete list of scalars below $\Delta = 0.145$, exactly one scalar (counted with multiplicity) in each of two intervals of radius $10^{-5}$ around the values fitted in [@mazac2026, Table II], then one scalar in $[0.145, 0.16)$ and at most one in $[0.16, 0.28)$ [@zheng2026, Table 2]. Parentheses give the maximum deviation, rounded outward.'
 - symbol: '\Delta_{\rm gap}'
   description: 'Spectral gap: scaling dimension of the lightest non-vacuum Virasoro primary'
   value: '0.054912'
   method: 'CB-trunc, boundary bootstrap'
   refs: ['mazac2026, Table II']
-  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming the fitted primaries below $\Delta = 2.72$ exist near their fitted dimensions [@mazac2026, p. S1].'
+  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming a distinct primary of each fitted spin near each fitted dimension below $\Delta = 2.72$, $c$ within $10^{-5}$ of its fit and $\Delta \ge 0.055$ for any other primary [@mazac2026, p. S1].'
 
 operators:
 - name: '\phi_1'
@@ -65,7 +65,7 @@ operators:
   global: {Z2: odd}
   method: 'CB, modular, rigorous under assumptions'
   refs: ['zheng2026, Table 1']
-  note: 'Lightest non-vacuum primary. Conditional bounds, under the assumptions given with $\Delta_{\rm gap}$ (Other data).'
+  note: 'Lightest non-vacuum primary. Conditional bounds, under the assumptions given with $\Delta_{\rm gap}$ (Other data). Its $\mathbb{Z}_2$ charge is the one proposed in [@mazac2026, Table II].'
 - name: '\phi_2'
   Delta: '0.089325'
   spin: 0

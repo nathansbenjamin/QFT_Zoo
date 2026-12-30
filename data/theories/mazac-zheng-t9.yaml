@@ -12,7 +12,7 @@ description: |
   No internal symmetry is seen [@mazac2026, Table I]. Three boundary conditions give scalar gaps between 0.07384 and 0.07396 [@mazac2026, Table S1]. Fourteen scalars are fitted below $\Delta = 2$, and one more at $\Delta \approx 2.000117$ may cross the cutoff [@mazac2026, Table S1, p. S1]. In a lattice model whose spins take seven values, tensor network renormalization at bond dimension 36 gives the scalar gap as 0.072995 against the predicted 0.073883; the next eleven levels (three scalars and eight spin-1 levels, descendants included) deviate by 0.004692 on average [@mazac2026, Table S2].
 
 symmetry:
-  spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.1984$ — 2d conformal symmetry; parity not recorded (the boundary search used reflection-invariant boundary conditions [@mazac2026, App. B], but bulk parity was not assumed or tested separately)'
+  spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.1984$ — 2d conformal symmetry; parity not recorded'
   supercharges: 0
   global: 'None seen [@mazac2026, Table I]'
   parity: false
@@ -32,7 +32,7 @@ quantities:
   value: '0.073883'
   method: 'CB-trunc, boundary bootstrap'
   refs: ['mazac2026, Table I']
-  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming the fitted primaries below $\Delta = 2.72$ exist near their fitted dimensions [@mazac2026, p. S1]. The scalar fitted at 2.000117 may lie below $\Delta = 2$ [@mazac2026, p. S1].'
+  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming a distinct primary of each fitted spin near each fitted dimension below $\Delta = 2.72$, $c$ within $10^{-5}$ of its fit and $\Delta \ge 0.055$ for any other primary [@mazac2026, p. S1]. The scalar fitted at 2.000117 may lie below $\Delta = 2$ [@mazac2026, p. S1].'
 
 operators:
 - name: '\phi_1'

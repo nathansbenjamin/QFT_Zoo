@@ -41,7 +41,7 @@ relations:
 - type: flows_to
   id: to-t1
   target: mazac-zheng-t1
-  note: 'Proposed: a perturbation even under charge conjugation $C$ (with the second thermal operator and the real parafermion bilinear, and the other $C$-even relevant couplings tuned), along which $C$ becomes the $\mathbb{Z}_2$ symmetry $\eta$ of $T_1$. Including all seven $C$-even relevant couplings, cubic conformal perturbation theory finds a fixed point with six even and five odd relevant directions, as in $T_1$, and the two lightest twist fields at 0.0881 and 0.2236 against 0.0895 and 0.2262 in $T_1$; in a lattice model started near the integrable $\mathrm{PF}_5$ point, the order and disorder dimensions approach the gap of $T_1$ from opposite sides [@mazac2026, p. 3, p. 5, Fig. 3, p. S3].'
+  note: 'Proposed: a perturbation by the second thermal operator and the real parafermion bilinear, both even under charge conjugation $C$, along which $C$ becomes the $\mathbb{Z}_2$ symmetry $\eta$ of $T_1$. Including all seven $C$-even relevant couplings, cubic conformal perturbation theory finds a fixed point with six even and five odd relevant directions, as in $T_1$, and the two lightest twist fields at 0.0881 and 0.2236 against 0.0895 and 0.2262 in $T_1$; in a lattice model started near the integrable $\mathrm{PF}_5$ point, the order and disorder dimensions approach the gap of $T_1$ from opposite sides [@mazac2026, p. 3, p. 5, Fig. 3, p. S3].'
   flow:
     identification:
       status: conjectured
@@ -54,7 +54,7 @@ relations:
         refs: ['mazac2026, p. 3']
       - operator: '\text{real parafermion bilinear}'
         coupling: 'g_\psi'
-        note: 'Even under $C$. The fixed point found at cubic order involves all seven $C$-even relevant couplings.'
+        note: 'Even under $C$. The cubic-order calculation that finds the fixed point includes all seven $C$-even relevant couplings.'
         refs: ['mazac2026, p. 3']
 
 references:

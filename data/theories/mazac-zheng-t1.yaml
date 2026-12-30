@@ -9,7 +9,7 @@ tags: [CFT, interacting, unitary, candidate]
 description: |
   A candidate compact unitary CFT found by the boundary Virasoro bootstrap [@mazac2026]: crossing equations for four-point functions of operators on a conformal boundary, truncated and solved numerically, fix $c$ and the boundary data; disk and annulus sewing then give the bulk spectrum and three-point functions, which pass tests of modular invariance and sphere crossing [@mazac2026, App. B]. The evidence is numerical, and the existence of the theory is not established. No Virasoro primary conserved currents are seen in any of the seventeen candidates [@mazac2026, p. 3]; some of the searches excluded them by construction [@mazac2026, p. S1].
 
-  At $c \approx 1.1175253$ it is the most reproducible solution of the search: its central charge appears as a peak in all 32 independent batches of the boundary search [@mazac2026, Fig. 2, App. B]. Its central charge is below $8/7$, the smallest known value above 1 for a rational theory [@mazac2026, p. 2].
+  At $c \approx 1.1175253$ it is the most reproducible solution of the search: it gives the highest peak in the histogram of central charges found, and every one of 32 independent batches found its central charge [@mazac2026, p. 2, Fig. 2, App. B]. Its central charge is below $8/7$, the smallest known value above 1 for a rational theory [@mazac2026, p. 2].
 
   The data point to a $\mathbb{Z}_2$ symmetry $\eta$ and a duality line $N$ with Ising fusion rules: of the eleven relevant scalars six are even and five odd, and the scalars of the $\eta$-twisted sector that survive gauging match the five odd ones to $10^{-8}$, so $T_1$ appears to be its own $\mathbb{Z}_2$ orbifold [@mazac2026, p. 3, Eq. (2)]. Mazáč and Zheng propose RG flows to $T_1$ from the five-state parafermions and from their charge-conjugation orbifold, both at $c = 8/7$ [@mazac2026, p. 3, Fig. 3].
 
@@ -49,7 +49,7 @@ quantities:
   value: '0.089470651'
   method: 'CB-trunc, boundary bootstrap'
   refs: ['mazac2026, Table II']
-  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming the fitted primaries below $\Delta = 2.72$ exist near their fitted dimensions [@mazac2026, p. S1].'
+  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming a distinct primary of each fitted spin near each fitted dimension below $\Delta = 2.72$, $c$ within $10^{-5}$ of its fit and $\Delta \ge 0.055$ for any other primary [@mazac2026, p. S1].'
 
 operators:
 - name: '\phi_1'
@@ -67,7 +67,7 @@ operators:
   global: {Z2: odd}
   method: 'CB, modular, rigorous under assumptions'
   refs: ['zheng2026, Table 1']
-  note: 'Lightest non-vacuum primary. Conditional bounds, under the assumptions given with $\Delta_{\rm gap}$ (Other data).'
+  note: 'Lightest non-vacuum primary. Conditional bounds, under the assumptions given with $\Delta_{\rm gap}$ (Other data). Its $\mathbb{Z}_2$ charge is the one proposed in [@mazac2026, Table II].'
 - name: '\phi_2'
   Delta: '0.129604292'
   spin: 0

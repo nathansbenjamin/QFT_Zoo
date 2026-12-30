@@ -14,7 +14,7 @@ description: |
   66 levels recur through $\Delta = 3.75$ at two truncation orders [@mazac2026, Table S1].
 
 symmetry:
-  spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.2047$ — 2d conformal symmetry; parity not recorded (the boundary search used reflection-invariant boundary conditions [@mazac2026, App. B], but bulk parity was not assumed or tested separately)'
+  spacetime: 'Two Virasoro algebras, $c = \bar c \approx 1.2047$ — 2d conformal symmetry; parity not recorded'
   supercharges: 0
   global: '$\mathbb{Z}_2$ (proposed from selection rules in the data [@mazac2026, Table I])'
   parity: false
@@ -35,7 +35,7 @@ quantities:
   value: '0.077678'
   method: 'CB-trunc, boundary bootstrap'
   refs: ['mazac2026, Table I']
-  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming the fitted primaries below $\Delta = 2.72$ exist near their fitted dimensions [@mazac2026, p. S1].'
+  note: 'The lightest scalar; fit of truncated crossing equations on a conformal boundary, no error stated. A modular test excludes primaries through $\Delta = 2$ beyond the fitted ones, assuming a distinct primary of each fitted spin near each fitted dimension below $\Delta = 2.72$, $c$ within $10^{-5}$ of its fit and $\Delta \ge 0.055$ for any other primary [@mazac2026, p. S1].'
 
 operators:
 - name: '\phi_1'
